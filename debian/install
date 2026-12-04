@@ -1,6 +1,7 @@
 bin/* 			usr/bin 
 init.d/*		etc/init.d
-fstrim-mx       	etc/cron.weekly      
+fstrim-mx       	etc/cron.weekly
+fstrim.service  usr/lib/systemd/system
 Jar-Loader.desktop	usr/share/applications
 Py-Loader.desktop 	usr/share/applications
 #quick-system-info/Quick_System_Info.desktop usr/share/applications
