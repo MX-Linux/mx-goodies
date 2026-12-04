@@ -5,11 +5,11 @@ ConditionVirtualization=!container
 
 [Service]
 Type=oneshot
-StandardOutput=append:/var/log/trim.log
-StandardError=append:/var/log/trim.log
 
-ExecStartPre=/bin/sh -c 'echo "*** $(date -R) ***"'
-ExecStart=/sbin/fstrim --listed-in /etc/fstab:/proc/self/mountinfo --verbose --quiet-unsupported
+StandardOutput=journal
+StandardError=journal
+ExecStartPre=/bin/sh -c 'echo "===== fstrim started: $(date) =====" | tee -a /var/log/fstrim.log'
+ExecStart=/bin/sh -c '/sbin/fstrim --listed-in /etc/fstab:/proc/self/mountinfo --verbose --quiet-unsupported 2>&1 | tee -a /var/log/fstrim.log'
 
 PrivateDevices=no
 PrivateNetwork=yes
