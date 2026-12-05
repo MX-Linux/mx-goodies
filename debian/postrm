@@ -28,7 +28,7 @@ case "$1" in
                             --divert /usr/bin/debconf-kde-helper.real       \
                             /usr/bin/debconf-kde-helper
 
-                            /usr/lib/systemd/service/fstrim.servicedpkg-divert --quiet                                     \
+                dpkg-divert --quiet                                     \
                             --remove                                    \
                             --package mx-goodies                        \
                             --rename                                    \
