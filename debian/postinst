@@ -20,6 +20,11 @@ if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-remov
 	if [ -e /etc/sysctl.d/99-mx_allow_non_root_dmesg.conf ]; then
 		rm /etc/sysctl.d/99-mx_allow_non_root_dmesg.conf
 	fi
+
+	#reload systemd so it picks up the mx-goodies fstrim.service unit file
+	if [ -d /run/systemd/system ]; then
+		systemctl daemon-reload || :
+	fi
 fi
 
 #DEBHELPER#
