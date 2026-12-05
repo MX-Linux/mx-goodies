@@ -7,7 +7,16 @@
 #set -e
 
 case "$1" in
-  install|upgrade) dpkg-divert --quiet                                         \
+  install|upgrade) #check for existing fstrim.service divert and if it does not exist copy the fstrim.service file.
+                   test=$(dpkg-divert --list | grep mx-goodies |grep fstrim.service)
+                   if [ -z "$test" ]; then
+                        echo "backup exisiting fstrim.service file to /var/lib/dpkg-diverts-mx/usr/lib/systemd/system/fstrim.service"
+                        mkdir -p /var/lib/dpkg-diverts-mx/usr/lib/systemd/system/fstrim.service
+                        cp /usr/lib/systemd/system/fstrim.service /var/lib/dpkg-diverts-mx/usr/lib/systemd/system/fstrim.service
+                   fi
+
+
+                  dpkg-divert --quiet                                         \
                                --add                                           \
                                --package mx-goodies                            \
                                --rename                                        \
@@ -31,8 +40,8 @@ case "$1" in
                    dpkg-divert --quiet                                         \
                                --add                                           \
                                --package mx-goodies                            \
-                               --rename                                        \
-                               --divert /usr/lib/systemd/system/fstrim.service.real     \
+                               --no-rename                                        \
+                               --divert /var/lib/dpkg-diverts-mx/usr/lib/systemd/system/fstrim.service  \
                                /usr/lib/systemd/system/fstrim.service
                    ;;
 

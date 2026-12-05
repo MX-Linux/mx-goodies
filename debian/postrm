@@ -31,9 +31,14 @@ case "$1" in
                 dpkg-divert --quiet                                     \
                             --remove                                    \
                             --package mx-goodies                        \
-                            --rename                                    \
-                            --divert /usr/lib/systemd/system/fstrim.service.real \
-                             /usr/lib/systemd/system/fstrim.service
+                            --no-rename                                        \
+                            --divert /var/lib/dpkg-diverts-mx/usr/lib/systemd/system/fstrim.service  \
+                               /usr/lib/systemd/system/fstrim.service
+
+                #after removal of dpkg-divert, copy fstrim.service file back into the original location
+                  echo "restoring original fstrim.service file from util-linux package"
+                  cp /var/lib/dpkg-diverts-mx/usr/lib/systemd/system/fstrim.service /usr/lib/systemd/system/fstrim.service
+                  rm /var/lib/dpkg-diverts-mx/usr/lib/systemd/system/fstrim.service
                 ;;
 
              *) :
