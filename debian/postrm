@@ -32,8 +32,8 @@ case "$1" in
                             --remove                                    \
                             --package mx-goodies                        \
                             --rename                                    \
-                            --divert /usr/lib/systemd/service/fstrim.service.real \
-                             /usr/lib/systemd/service/fstrim.service
+                            --divert /usr/lib/systemd/system/fstrim.service.real \
+                             /usr/lib/systemd/system/fstrim.service
                 ;;
 
              *) :
